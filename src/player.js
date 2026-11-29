@@ -18,6 +18,6 @@ export class PlayerController{
   else {this.velocity.x*=Math.pow(.001,dt);this.velocity.z*=Math.pow(.001,dt);}
   const px=m.position.x,pz=m.position.z;if(!this.collides(px+dx,pz))m.position.x+=dx;if(!this.collides(m.position.x,pz+dz))m.position.z+=dz;
   if(input.down('Space')&&this.grounded){this.vertical=7.2;this.grounded=false;}this.vertical-=19*dt;m.position.y+=this.vertical*dt;if(m.position.y<=0){m.position.y=0;this.vertical=0;this.grounded=true;}
-  this.walkTime+=dt*(sprint?12:8);const swing=moving?Math.sin(this.walkTime)*.62:0;m.userData.legs.forEach((p,i)=>p.rotation.x=(i?1:-1)*swing);m.userData.arms.forEach((p,i)=>p.rotation.x=(i?-1:1)*swing*.7);
+  this.walkTime+=dt*(sprint?12:8);const swing=moving?Math.sin(this.walkTime)*.62:0;for(let i=0;i<m.userData.legs.length;i++)m.userData.legs[i].rotation.x=(i?1:-1)*swing;for(let i=0;i<m.userData.arms.length;i++)m.userData.arms[i].rotation.x=(i?-1:1)*swing*.7;
  }
 }

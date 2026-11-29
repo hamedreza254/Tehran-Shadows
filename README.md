@@ -20,4 +20,8 @@ Open the Vite URL shown in the terminal. Production build: `npm run build`.
 - While driving: **W/S** accelerate, brake/reverse; **A/D** steer
 - **Esc** pause/resume
 
-The first original side-story, **A Note at Dusk**, takes you from Niloofar's bakery to Reza's garage. Quest state resets when you select Restart. The starting scene is a short walk from the sedan near the central crossing.
+The first original side-story, **A Note at Dusk**, takes you from Niloofar's bakery to Reza's garage. Quest state resets when you select Restart. The starting scene is near the central crossing.
+
+## Living Tehran
+
+Mehrabad now runs six route-following Iranian-style traffic cars (Pride, Peugeot 405, Samand, Peykan, Pars and Tiba), three parked cars, timed traffic signals at three junctions, and twelve sidewalk pedestrians with idle/wait behavior and obstacle avoidance. Four selected Persian storefronts offer a small purchasable stock; approach and press **E**, then use **1–3** or click an item and **E/Esc** to leave. A gradual three-minute day/night cycle warms shop windows and switches on street lighting after dusk. Bus shelter, public phone, benches and litter bins add neighborhood detail.

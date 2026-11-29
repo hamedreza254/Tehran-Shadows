@@ -10,7 +10,7 @@ export class Input {
     this.canvas = canvas;
   }
   down(code) { return this.keys.has(code); }
-  consumeMouse() { const m = {x:this.mouseX,y:this.mouseY}; this.mouseX = this.mouseY = 0; return m; }
+  consumeMouse(target) { target.x=this.mouseX;target.y=this.mouseY;this.mouseX=this.mouseY=0;return target; }
   lock() { this.canvas.requestPointerLock?.(); }
   unlock() { if (document.pointerLockElement) document.exitPointerLock?.(); }
 }
