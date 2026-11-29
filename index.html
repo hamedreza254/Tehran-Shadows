@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="fa">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171a1c" />
+    <title>TEHRAN SHADOWS — تهران</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game"></canvas>
+      <div id="vignette"></div>
+      <section id="title-screen" class="screen">
+        <div class="title-card">
+          <div class="eyebrow">یک شهر، هزار قصه · A CITY OF A THOUSAND STORIES</div>
+          <h1>TEHRAN<br><span>SHADOWS</span></h1>
+          <div class="persian-title" lang="fa" dir="rtl">تهرانِ سایه‌ها</div>
+          <p class="intro">A quiet evening in the capital. Find your own way through the streets of Mehrabad.</p>
+          <button id="start-button" class="primary-button">شروع بازی <span>START GAME</span></button>
+          <div class="menu-foot">FICTIONAL CITY · PROTOTYPE 01 <span>۱۴۰۳ / ۲۰۲۴</span></div>
+        </div>
+        <div class="title-note">DISTRICT 04 &nbsp;·&nbsp; MEHRABAD</div>
+      </section>
+      <section id="pause-screen" class="screen hidden">
+        <div class="pause-card"><div class="eyebrow">TEHRAN SHADOWS</div><h2>PAUSED <span>توقف</span></h2><button id="resume-button" class="primary-button">ادامه <span>RESUME</span></button><button id="restart-button" class="quiet-button">شروع دوباره <span>RESTART</span></button><div class="menu-foot">ESC TO RETURN</div></div>
+      </section>
+      <div id="hud" class="hidden">
+        <div class="location"><div class="location-pin">✦</div><div><span class="location-kicker">MEHRABAD DISTRICT</span><strong id="street-name" lang="fa" dir="rtl">خیابان آزادی</strong></div></div>
+        <div class="mission-card"><span>ACTIVE THREAD · 01</span><strong id="mission-title">A NOTE AT DUSK</strong><p id="mission-objective">Talk to Niloofar at the bakery</p></div>
+        <div id="interaction" class="interaction hidden"><kbd>E</kbd><span id="interaction-text">Enter vehicle</span></div>
+        <div id="driving-hud" class="driving-hud hidden"><div class="speed"><span id="speed-value">00</span><small>KM/H</small></div><div class="gear">D</div></div>
+        <div class="controls-hint"><span>W A S D <i>MOVE</i></span><span>SHIFT <i>SPRINT</i></span><span>SPACE <i>JUMP</i></span><span>E <i>VEHICLE</i></span><span>F <i>TALK</i></span><span>ESC <i>PAUSE</i></span></div>
+        <div id="toast" class="toast"></div>
+      </div>
+      <section id="dialogue" class="dialogue hidden" aria-live="polite">
+        <div class="dialogue-rule"></div><div id="dialogue-name" class="dialogue-name">NILOOfar</div>
+        <p id="dialogue-fa" class="dialogue-fa" lang="fa" dir="rtl"></p><p id="dialogue-en" class="dialogue-en"></p>
+        <button id="dialogue-next" class="dialogue-next"><span id="dialogue-next-text">NEXT ›</span><small>F / ENTER</small></button>
+      </section>
+      <div id="crosshair" class="hidden"><i></i></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
