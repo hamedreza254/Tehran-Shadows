@@ -35,11 +35,11 @@ export class MissionSystem{
     else if(this.stage==='deliver'){this.ui.missionTitle.textContent='A NOTE AT DUSK · یادداشت غروب';this.ui.missionObjective.textContent='Take the note to Reza at the garage · پاکت را به رضا برسان';}
     else {this.ui.missionTitle.textContent='A NOTE AT DUSK · یادداشت غروب';this.ui.missionObjective.textContent='Complete · تمام شد — Mehrabad remembers';}
   }
-  target(){return this.people.find(p=>p.id===(this.stage==='meet'?'niloofar':this.stage==='deliver'?'reza':''))||null;}
-  nearby(position,radius=3.25){const target=this.target();return target&&target.position.distanceTo(new THREE.Vector3(position.x,0,position.z))<radius?target:null;}
+  target(){if(this.stage==='meet')return this.people[0];if(this.stage==='deliver')return this.people[1];return null;}
+  nearby(position,radius=3.25){const target=this.target();if(!target)return null;const dx=target.position.x-position.x,dz=target.position.z-position.z;return dx*dx+dz*dz<radius*radius?target:null;}
   interact(){if(this.dialogue||this.stage==='complete')return false;const target=this.target();this.line=0;this.dialogue=chapters[this.stage];this.ui.dialogueName.textContent=this.dialogue.speaker;this.ui.dialogue.classList.remove('hidden');this.renderLine();return true;}
   renderLine(){const line=this.dialogue.lines[this.line];this.ui.dialogueFa.textContent=line.fa;this.ui.dialogueEn.textContent=line.en;this.ui.dialogueNextText.textContent=this.line===this.dialogue.lines.length-1?'CONTINUE  ›':'NEXT  ›';}
   advanceDialogue(){if(!this.dialogue)return;if(this.line<this.dialogue.lines.length-1){this.line++;this.renderLine();return}this.dialogue=null;this.ui.dialogue.classList.add('hidden');if(this.stage==='meet'){this.stage='deliver';this.onToast('NOTE RECEIVED · FIND REZA AT THE GARAGE');}else{this.stage='complete';this.onToast('MESSAGE DELIVERED · MISSION COMPLETE');}this.updateObjective();}
-  update(dt){this.clock+=dt;this.people.forEach(person=>{const active=this.target()===person;person.halo.visible=active;person.ring.visible=active;person.halo.rotation.y=this.clock*.8;person.halo.position.y=2.48+Math.sin(this.clock*2.4)*.1;});}
+  update(dt){this.clock+=dt;const activeTarget=this.target(),haloY=2.48+Math.sin(this.clock*2.4)*.1;for(const person of this.people){const active=activeTarget===person;person.halo.visible=active;person.ring.visible=active;person.halo.rotation.y=this.clock*.8;person.halo.position.y=haloY;}}
   reset(){this.stage='meet';this.dialogue=null;this.ui.dialogue.classList.add('hidden');this.updateObjective();}
 }
