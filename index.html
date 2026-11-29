@@ -26,11 +26,17 @@
       </section>
       <div id="hud" class="hidden">
         <div class="location"><div class="location-pin">✦</div><div><span class="location-kicker">MEHRABAD DISTRICT</span><strong id="street-name" lang="fa" dir="rtl">خیابان آزادی</strong></div></div>
+        <div class="mission-card"><span>ACTIVE THREAD · 01</span><strong id="mission-title">A NOTE AT DUSK</strong><p id="mission-objective">Talk to Niloofar at the bakery</p></div>
         <div id="interaction" class="interaction hidden"><kbd>E</kbd><span id="interaction-text">Enter vehicle</span></div>
         <div id="driving-hud" class="driving-hud hidden"><div class="speed"><span id="speed-value">00</span><small>KM/H</small></div><div class="gear">D</div></div>
-        <div class="controls-hint"><span>W A S D <i>MOVE</i></span><span>SHIFT <i>SPRINT</i></span><span>SPACE <i>JUMP</i></span><span>E <i>INTERACT</i></span><span>ESC <i>PAUSE</i></span></div>
+        <div class="controls-hint"><span>W A S D <i>MOVE</i></span><span>SHIFT <i>SPRINT</i></span><span>SPACE <i>JUMP</i></span><span>E <i>VEHICLE</i></span><span>F <i>TALK</i></span><span>ESC <i>PAUSE</i></span></div>
         <div id="toast" class="toast"></div>
       </div>
+      <section id="dialogue" class="dialogue hidden" aria-live="polite">
+        <div class="dialogue-rule"></div><div id="dialogue-name" class="dialogue-name">NILOOfar</div>
+        <p id="dialogue-fa" class="dialogue-fa" lang="fa" dir="rtl"></p><p id="dialogue-en" class="dialogue-en"></p>
+        <button id="dialogue-next" class="dialogue-next"><span id="dialogue-next-text">NEXT ›</span><small>F / ENTER</small></button>
+      </section>
       <div id="crosshair" class="hidden"><i></i></div>
     </div>
     <script type="module" src="/src/main.js"></script>
